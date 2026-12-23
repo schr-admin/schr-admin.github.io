@@ -3,681 +3,192 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Escher Blocks – 3D Sketch & Doodle App</title>
-  <meta name="description"
-    content="Escher Blocks is a creative 3D sketch and doodle app. Build stunning 3D artwork with intuitive tools." />
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Righteous&display=swap');
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #090909;
-      color: #eee;
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* ═══════════════════════════════════════
-       HERO  –  triangle-grid background
-    ═══════════════════════════════════════ */
-    .hero {
-      flex: 1;
-      display: flex;
-      position: relative;
-      overflow: hidden;
-      background-color: #2a2a2a;
-      background-image:
-        repeating-linear-gradient(0deg,   transparent, transparent 29px, black 29px, black 30px),
-        repeating-linear-gradient(60deg,  transparent, transparent 29px, black 29px, black 30px),
-        repeating-linear-gradient(120deg, transparent, transparent 29px, black 29px, black 30px);
-
-      /* ── PORTRAIT default: column, arena at bottom ── */
-      flex-direction: column;
-      padding: 16px;
-      gap: 12px;
-    }
-
-    /* ═══════════════════════════════════════
-       APP DETAILS  (portrait = column: row1 over row2)
-    ═══════════════════════════════════════ */
-    .app-details {
-      display: contents;  /* dissolve wrapper — icon-area and text-video-area become direct flex children of .hero */
-    }
-
-    /* Row 1: icon LEFT, text RIGHT */
-    .icon-area {
-      flex: 11 1 0;
-      display: flex;
-      flex-direction: column;
-      min-height: 0;
-    }
-
-    .icon-title {
-      flex-shrink: 0;
-      padding: 4px 0;
-      width: 100%;
-    }
-
-    .app-name-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .social-links {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      flex-shrink: 0;
-    }
-
-    .social-links a {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 26px;
-      height: 26px;
-      border-radius: 6px;
-      opacity: 0.85;
-      transition: opacity 0.2s;
-      text-decoration: none;
-    }
-
-    .social-links a:hover { opacity: 1; }
-
-    .social-links svg { width: 20px; height: 20px; }
-
-    /* portrait: icon LEFT, bullets RIGHT */
-    .icon-body {
-      flex: 1 1 0;
-      min-height: 0;
-      display: flex;
-      flex-direction: row;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .icon-wrap {
-      width: min(28vw, 110px);
-      aspect-ratio: 1 / 1;
-      flex-shrink: 0;
-      border-radius: 22px;
-      background: url('./images/glass-bg.png') center/cover;
-      box-shadow: 0 4px 28px rgba(255, 107, 53, 0.2), 0 2px 8px rgba(0,0,0,0.6);
-      overflow: hidden;
-    }
-
-    .app-icon {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    /* Row 2: 3 videos side by side */
-    .text-video-area {
-      flex: 4 1 0;
-      display: flex;
-      flex-direction: row;
-      gap: 6px;
-      min-width: 0;
-    }
-
-    .hero-tagline {
-      flex: 1 1 0;
-      min-width: 0;
-    }
-
-    .app-name {
-      font-size: 1.6em;
-      font-weight: 900;
-      color: #fff;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-      text-shadow: 0 0 16px rgba(255,255,255,0.4);
-    }
-
-    .app-desc {
-      font-size: 1em;
-      font-weight: 400;
-      font-style: italic;
-      line-height: 1.15;
-      color: #ccc;
-    }
-
-    .app-bullets {
-      list-style: none;
-      margin-top: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .app-bullets li {
-      font-family: 'Righteous', 'Trebuchet MS', sans-serif;
-      font-size: 0.75em;
-      font-weight: 600;
-      color: #fff;
-      line-height: 1.4;
-      padding-left: 12px;
-      position: relative;
-    }
-
-    .landscape-only { display: none; }
-
-    .app-bullets li::before {
-      content: '•';
-      position: absolute;
-      left: 0;
-      color: #666;
-    }
-
-    .hero-video {
-      flex: 1;
-      min-width: 0;
-      aspect-ratio: 1 / 1;
-      border-radius: 10px;
-      object-fit: cover;
-    }
-
-    /* ═══════════════════════════════════════
-       BOUNCE ARENA  (portrait = bottom strip)
-    ═══════════════════════════════════════ */
-    .bounce-arena {
-      flex: 5 1 0;
-      width: 100%;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .showcase-item {
-      position: absolute;
-      width: 80px;
-      height: 80px;
-    }
-
-    .showcase-circle {
-      width: 80px;
-      height: 80px;
-      border-radius: 50%;
-      border: 2px solid;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .showcase-item:nth-child(1) .showcase-circle {
-      border-color: rgba(225, 55, 55, 0.85);
-      background: rgba(255, 60, 60, 0.2);
-    }
-    .showcase-item:nth-child(2) .showcase-circle {
-      border-color: rgba(55, 210, 85, 0.85);
-      background: rgba(60, 210, 60, 0.2);
-    }
-    .showcase-item:nth-child(3) .showcase-circle {
-      border-color: rgba(65, 145, 255, 0.85);
-      background: rgba(60, 100, 255, 0.2);
-    }
-
-    .showcase-circle img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      padding: 6px;
-      filter: none;
-    }
-
-    /* ═══════════════════════════════════════
-       LANDSCAPE  –  mobile landscape + desktop
-       hero = row: app-details LEFT | arena RIGHT
-    ═══════════════════════════════════════ */
-    @media (orientation: landscape), (min-width: 769px) {
-
-      .landscape-only { display: list-item; }
-
-      /* Three-column row: [icon] [text+video] [bounce arena] */
-      .hero {
-        flex-direction: row;
-        align-items: stretch;
-        padding: 20px;
-        gap: 0;
-      }
-
-      /* Dissolve wrapper — icon-area and text-video-area become direct flex siblings */
-      .app-details {
-        display: contents;
-      }
-
-      .icon-title { text-align: left; }
-
-      /* Column 1: title top, then icon+bullets below */
-      .icon-area {
-        gap: 8px;
-        align-items: flex-start;
-      }
-
-      /* landscape: dissolve icon-body so icon and bullets stack directly under title */
-      .icon-body {
-        display: contents;
-      }
-
-      .icon-wrap {
-        height: min(47vh, 357px);
-        width: auto;
-        max-width: 100%;
-        aspect-ratio: 1 / 1;
-        flex-shrink: 0;
-      }
-
-      .hero-tagline {
-        flex-shrink: 0;
-        text-align: left;
-        width: 100%;
-      }
-
-      /* Column 2: two videos stacked */
-      .text-video-area {
-        flex: 4 1 0;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        align-items: center;
-        padding-top: 0;
-        gap: 16px;
-        min-width: 0;
-      }
-
-      .hero-tagline {
-        flex-shrink: 0;
-        text-align: left;
-        width: 100%;
-      }
-
-      .hero-video {
-        width: 107px;
-        height: 107px;
-        max-height: 107px;
-        flex: none;
-        object-fit: cover;
-      }
-
-      /* Column 3: Bounce arena */
-      .bounce-arena {
-        flex: 5 1 0;
-        width: auto;
-        height: auto;
-        align-self: stretch;
-      }
-    }
-
-    @media (min-width: 769px) {
-      .icon-wrap { height: min(47vh, 357px); }
-      .showcase-item   { width: 110px; height: 110px; }
-      .showcase-circle { width: 110px; height: 110px; }
-      .app-desc { font-size: 1.4em; text-align: left; }
-      .hero { max-width: 1100px; margin: 0 auto; width: 100%; padding: 28px 40px; gap: 32px; }
-      .hero-video { width: 147px; height: 147px; max-height: 147px; }
-    }
-
-    @media (min-width: 769px) {
-      .showcase-item  { width: 110px; height: 110px; }
-      .showcase-circle { width: 110px; height: 110px; }
-    }
-
-    /* ═══════════════════════════════════════
-       STORE STRIP
-    ═══════════════════════════════════════ */
-    .store-strip {
-      display: flex;
-      flex-direction: row;
-      justify-content: center;
-      align-items: center;
-      gap: 20px;
-      padding: 14px 16px;
-      background: #0d0d0d;
-      border-top: 1px solid #191919;
-      border-bottom: 1px solid #191919;
-    }
-
-    .store-strip a { display: block; transition: transform 0.2s, opacity 0.2s; }
-    .store-strip a:hover { transform: scale(1.05); opacity: 0.85; }
-    .store-strip img { height: 42px; width: auto; display: block; }
-
-    @media (min-width: 769px) {
-      .store-strip { gap: 40px; padding: 20px; }
-      .store-strip img { height: 56px; }
-    }
-
-    /* ═══════════════════════════════════════
-       FOOTER
-    ═══════════════════════════════════════ */
-    footer {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      gap: 4px 18px;
-      padding: 13px 16px;
-      background: #080808;
-    }
-
-    footer a {
-      color: #3d3d3d;
-      text-decoration: none;
-      font-size: 0.75em;
-      transition: color 0.2s;
-    }
-
-    footer a:hover { color: #888; }
-
-    @media (min-width: 769px) {
-      footer { padding: 18px; gap: 6px 28px; }
-      footer a { font-size: 0.9em; }
-    }
-
-    /* ═══════════════════════════════════════
-       MODAL
-    ═══════════════════════════════════════ */
-    .modal-overlay {
-      position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(0,0,0,0.78);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      z-index: 1000;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.3s ease, visibility 0.3s ease;
-    }
-
-    .modal-overlay.active { opacity: 1; visibility: visible; }
-
-    .modal-content {
-      background: #181818;
-      border: 1px solid #282828;
-      padding: 30px;
-      border-radius: 16px;
-      text-align: center;
-      max-width: 80%;
-      width: 350px;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.7);
-      transform: scale(0.95) translateY(10px);
-      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    }
-
-    .modal-overlay.active .modal-content { transform: scale(1) translateY(0); }
-    .modal-content h2 { margin-bottom: 15px; color: #fff; font-size: 1.6em; font-weight: 700; }
-    .modal-content p  { margin-bottom: 25px; color: #888; line-height: 1.5; font-size: 1em; }
-
-    .modal-content button {
-      background: #fff; color: #000; border: none;
-      padding: 12px 30px; border-radius: 30px;
-      font-size: 1em; font-weight: 700; cursor: pointer;
-      transition: background 0.2s, transform 0.1s;
-    }
-    .modal-content button:hover  { background: #ddd; transform: scale(1.05); }
-    .modal-content button:active { transform: scale(0.95); }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Escher Blocks – 3D Sketch &amp; Doodle App</title>
+  <meta name="description" content="Escher Blocks is a creative 3D sketch and doodle app. Build stunning 3D artwork with intuitive tools." />
+  <meta property="og:title" content="Escher Blocks – 3D Sketch &amp; Doodle App" />
+  <meta property="og:description" content="Escher Blocks is a creative 3D sketch and doodle app. Build stunning 3D artwork with intuitive tools." />
+  <meta property="og:url" content="https://www.schr.app/" />
+  <meta property="og:image" content="https://www.schr.app/images/FeatureGraphics.png" />
+  <link rel="icon" type="image/png" href="./images/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" />
+  <link rel="stylesheet" href="./style.css" />
 </head>
 
 <body>
+  <main class="one-grid">
 
-  <div class="hero">
+    <section class="hero">
+      <div class="social">
+      <a href="https://www.instagram.com/art.escher" target="_blank" rel="noopener" aria-label="Instagram @art.escher">
+        <svg viewBox="2 2 20 20" aria-hidden="true"><defs><linearGradient id="igh" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f09433"/><stop offset=".25" stop-color="#e6683c"/><stop offset=".5" stop-color="#dc2743"/><stop offset=".75" stop-color="#cc2366"/><stop offset="1" stop-color="#bc1888"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="5" fill="url(#igh)"/><circle cx="12" cy="12" r="4.5" stroke="#fff" stroke-width="1.8" fill="none"/><circle cx="17.2" cy="6.8" r="1.2" fill="#fff"/></svg>
+      </a>
+      <a href="https://www.facebook.com/art.escher" target="_blank" rel="noopener" aria-label="Facebook art.escher">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#1877F2"/><path d="M15.5 8H13V6.5C13 5.95 13.45 5.5 14 5.5H15.5V3H13C11.34 3 10 4.34 10 6V8H8V11H10V21H13V11H15.2L15.5 8Z" fill="#fff"/></svg>
+      </a>
+    </div>
+      <div>
+        <h1><span>Escher</span> <span>Blocks</span></h1>
+        <p>Doodle in 3D</p>
+        <div class="badges">
+        <a href="https://apps.apple.com/app/escher-blocks/id6757327542"><img src="./appstore-badge.svg" alt="Download on the App Store" /></a>
+        <a href="https://play.google.com/store/apps/details?id=app.schr.android"><img src="./images/playstore-badge.png" alt="Get it on Google Play" /></a>
+      </div>
+      </div>
+      <img src="./images/tiles/icon.webp" alt="An impossible triangle in red, green and blue, the Escher Blocks icon" width="1400" height="1218" />
+    </section>
 
-    <!-- ── App Details ── -->
-    <div class="app-details">
+    <div class="tiles">
+      <section class="tile w7 stack">
+        <h2>Learn perspective by building with color cubes</h2>
+        <img src="./images/tiles/necklace.webp" alt="A hexagonal ring woven from hundreds of small cubes" width="1500" height="1732" loading="lazy" />
+      </section>
 
-      <div class="icon-area">
-        <div class="icon-title">
-          <div class="app-name-row">
-            <div class="app-name">Escher Blocks</div>
-            <div class="social-links">
-            <a href="https://www.instagram.com/art.escher" target="_blank" rel="noopener" title="Instagram @art.escher">
-              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <linearGradient id="ig-grad" x1="0%" y1="100%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#f09433"/>
-                    <stop offset="25%" stop-color="#e6683c"/>
-                    <stop offset="50%" stop-color="#dc2743"/>
-                    <stop offset="75%" stop-color="#cc2366"/>
-                    <stop offset="100%" stop-color="#bc1888"/>
-                  </linearGradient>
-                </defs>
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="url(#ig-grad)"/>
-                <circle cx="12" cy="12" r="4.5" stroke="white" stroke-width="1.8" fill="none"/>
-                <circle cx="17.2" cy="6.8" r="1.2" fill="white"/>
-              </svg>
-            </a>
-            <a href="https://www.facebook.com/art.escher" target="_blank" rel="noopener" title="Facebook art.escher">
-              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <rect width="24" height="24" rx="5" fill="#1877F2"/>
-                <path d="M15.5 8H13V6.5C13 5.95 13.45 5.5 14 5.5H15.5V3H13C11.34 3 10 4.34 10 6V8H8V11H10V21H13V11H15.2L15.5 8Z" fill="white"/>
-              </svg>
-            </a>
-            </div><!-- /.social-links -->
-          </div><!-- /.app-name-row -->
-          <div class="app-desc">Doodle in&nbsp;3D</div>
-        </div><!-- /.icon-title -->
-        <div class="icon-body">
-          <div class="icon-wrap">
-            <img src="./images/appIcon.png" alt="Escher Blocks App Icon" class="app-icon" />
-          </div>
-          <div class="hero-tagline">
-            <ul class="app-bullets">
-              <li>Build 3D forms by stacking cubes</li>
-              <li>Create paradoxical objects</li>
-              <li class="landscape-only">Convert blocks into clean isometric line drawings</li>
-              <li>Draw wireframes in 3D space</li>
-              <li class="landscape-only">Learn perspective by seeing blocks before drawing lines</li>
-              <li>Designed for artists, students, and 3D enthusiasts</li>
-            </ul>
-          </div>
+      <section class="tile w5 paradox">
+        <h2>Create impossible and paradoxical objects</h2>
+        <img src="./images/tiles/valknut.webp" alt="Three interlocked impossible triangles" width="1063" height="974" loading="lazy" />
+      </section>
+
+      <section class="tile w12 tools">
+        <div>
+          <h2>Sculpt, draw, paint and erase</h2>
+          <p>Blocks, edges and color in one toolbar, on iPhone, iPad and Android.</p>
         </div>
-      </div>
+        <div class="devices">
+          <img class="device pad" src="./images/tiles/app-ipad.webp" alt="Escher Blocks on an iPad with the sculpt, line, paint and erase tools open beside a drawing" width="1500" height="2001" loading="lazy" />
+          <img class="device phone" src="./images/tiles/app-iphone.webp" alt="Escher Blocks on an iPhone showing a coiled drawing" width="720" height="1561" loading="lazy" />
+        </div>
+      </section>
 
-      <div class="text-video-area">
-        <video class="hero-video" muted playsinline>
-          <source src="./recordings/PenroseCube.webm" type="video/webm">
-          <source src="./recordings/PenroseCube.mp4" type="video/mp4">
-        </video>
-        <video class="hero-video" muted playsinline>
-          <source src="./recordings/Spinners.webm" type="video/webm">
-          <source src="./recordings/Spinners.mp4" type="video/mp4">
-        </video>
-        <video class="hero-video" muted playsinline>
-          <source src="./recordings/Snowflake.webm" type="video/webm">
-          <source src="./recordings/Snowflake.mp4" type="video/mp4">
-        </video>
-      </div>
+      <section class="tile w12 lines">
+        <div>
+          <h2>Turn blocks into line&nbsp;art</h2>
+          <p>Build a shape from blocks, then trace its edges in Line mode, tapping from corner to corner.</p>
+        </div>
+        <div class="wipe">
+          <img class="fill" src="./images/tiles/escher-fill.svg" alt="The word Escher built from coloured blocks" width="784" height="534" loading="lazy" />
+          <img class="line" src="./images/tiles/escher-line.svg" alt="The same word as an isometric line drawing" width="784" height="534" loading="lazy" />
+          <input type="range" min="0" max="100" value="50" aria-label="Blocks shown versus line drawing" />
+        </div>
+      </section>
 
+      <section class="tile w8 trace">
+        <h2>Practice by tracing over reference content</h2>
+        <div class="tracing">
+          <img src="./images/tiles/stairs.webp" alt="A faded reference drawing of a staircase, partly traced over in black lines" width="1800" height="1078" loading="lazy" />
+          <img src="./images/tiles/stairs-line.webp" alt="" width="1800" height="1078" loading="lazy" />
+        </div>
+      </section>
+
+      <section class="tile w4 people">
+        <h2>For artists, students and 3D enthusiasts</h2>
+        <img src="./images/tiles/shield.webp" alt="An interlocking shield of orange beams around a red hexagon" width="1200" height="1203" loading="lazy" />
+      </section>
+
+      <section class="tile w4 film a">
+        <h2>Draw edges directly in isometric view</h2>
+        <video class="device phone" muted playsinline loop preload="none" width="886" height="1920" poster="./images/tiles/app-twist.webp" aria-label="The app on an iPhone: a twisted ribbon is drawn edge by edge, then painted">
+          <source src="./recordings/iphone-twist.mp4" type="video/mp4" />
+        </video>
+      </section>
+
+      <section class="tile w4 film b">
+        <h2>Build it block by block</h2>
+        <video class="device phone" muted playsinline loop preload="none" width="886" height="1920" poster="./images/tiles/app-clover-leaf.webp" aria-label="The app on an iPhone: a three-leaf figure is built one block at a time">
+          <source src="./recordings/iphone-clover-leaf.mp4" type="video/mp4" />
+        </video>
+      </section>
+
+      <section class="tile w4 film c">
+        <h2>Record your process and export the animation</h2>
+        <video class="device phone" muted playsinline loop preload="none" width="886" height="1920" poster="./images/tiles/app-x-bar.webp" aria-label="The app on an iPhone: a recording of a woven X-shaped frame being built">
+          <source src="./recordings/iphone-x-bar.mp4" type="video/mp4" />
+        </video>
+      </section>
     </div>
 
-    <!-- ── Bounce Arena ── -->
-    <div class="bounce-arena">
-      <div class="showcase-item">
-        <div class="showcase-circle"><img src="./drawings/Shield.png" alt="Shield" /></div>
+    <section class="gallery">
+      <header>
+        <h2>Made in Escher Blocks</h2>
+        <a href="https://www.instagram.com/art.escher" target="_blank" rel="noopener">See more on Instagram</a>
+      </header>
+      <figure style="background:#cdb8ff"><img src="./images/tiles/flower.webp" alt="Flower: six interlocking frames around a cube" width="908" height="928" loading="lazy" /></figure>
+      <figure><img src="./images/tiles/spaghetti.webp" alt="Spaghetti: coloured beams woven through a purple triangle" width="1000" height="915" loading="lazy" /></figure>
+      <figure style="background:#fff"><img src="./images/tiles/tritri.webp" alt="Tri Tri: a grey impossible triangle made of three blocks" width="907" height="1047" loading="lazy" /></figure>
+      <figure style="background:#22c55e"><img src="./images/tiles/snake.webp" alt="Snake: a ribbon coiled around a triangle" width="1000" height="867" loading="lazy" /></figure>
+      <figure style="background:#3b82f6"><img src="./images/tiles/road.webp" alt="Twisted Road: a folded yellow ribbon" width="456" height="480" loading="lazy" /></figure>
+      <figure style="background:#fff"><img src="./images/tiles/diamonds.webp" alt="Diamonds: open cubes meeting at a point" width="630" height="645" loading="lazy" /></figure>
+    </section>
+
+    <section class="get" id="get">
+      <div>
+        <h2>Get Escher Blocks</h2>
+        <p>Free to download and use. Upgrade to Pro in the app to unlock premium features.</p>
+        <div class="badges">
+        <a href="https://apps.apple.com/app/escher-blocks/id6757327542"><img src="./appstore-badge.svg" alt="Download on the App Store" /></a>
+        <a href="https://play.google.com/store/apps/details?id=app.schr.android"><img src="./images/playstore-badge.png" alt="Get it on Google Play" /></a>
       </div>
-      <div class="showcase-item">
-        <div class="showcase-circle"><img src="./drawings/Spaghetti.png" alt="Spaghetti" /></div>
       </div>
-      <div class="showcase-item">
-        <div class="showcase-circle"><img src="./drawings/NestedPillar.png" alt="Nested Pillar" /></div>
-      </div>
+      <img src="./images/tiles/pillar.webp" alt="Nested pillars crossing through each other" width="561" height="647" loading="lazy" />
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <nav aria-label="Footer">
+      <a href="./privacy.html">Privacy Policy</a>
+      <a href="./terms.html">Terms of Service</a>
+      <a href="./support.html">Support</a>
+      <a href="mailto:support@schr.app">Contact</a>
+    </nav>
+    <div class="social">
+      <a href="https://www.instagram.com/art.escher" target="_blank" rel="noopener" aria-label="Instagram @art.escher">
+        <svg viewBox="2 2 20 20" aria-hidden="true"><defs><linearGradient id="igf" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f09433"/><stop offset=".25" stop-color="#e6683c"/><stop offset=".5" stop-color="#dc2743"/><stop offset=".75" stop-color="#cc2366"/><stop offset="1" stop-color="#bc1888"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="5" fill="url(#igf)"/><circle cx="12" cy="12" r="4.5" stroke="#fff" stroke-width="1.8" fill="none"/><circle cx="17.2" cy="6.8" r="1.2" fill="#fff"/></svg>
+      </a>
+      <a href="https://www.facebook.com/art.escher" target="_blank" rel="noopener" aria-label="Facebook art.escher">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#1877F2"/><path d="M15.5 8H13V6.5C13 5.95 13.45 5.5 14 5.5H15.5V3H13C11.34 3 10 4.34 10 6V8H8V11H10V21H13V11H15.2L15.5 8Z" fill="#fff"/></svg>
+      </a>
     </div>
-
-  </div>
-
-  <!-- ── Store Strip ── -->
-  <div class="store-strip">
-    <a href="https://apps.apple.com/app/escher-blocks/id6757327542">
-      <img src="./appstore-badge.svg" alt="Download on the App Store" />
-    </a>
-    <a href="https://play.google.com/store/apps/details?id=app.schr.android">
-      <img src="./images/playstore-badge.png" alt="Get it on Google Play" />
-    </a>
-  </div>
-
-  <!-- ── Footer ── -->
-  <footer>
-    <a href="./privacy.html">Privacy Policy</a>
-    <a href="./terms.html">Terms of Service</a>
-    <a href="./support.html">Support</a>
-    <a href="mailto:support@schr.app">Contact</a>
   </footer>
 
-  <!-- Coming Soon Modal -->
-  <div id="comingSoonModal" class="modal-overlay">
-    <div class="modal-content">
-      <h2>Coming Soon</h2>
-      <p>Android App will be available in a few days. Please check back next week.</p>
-      <button onclick="closeModal()">Close</button>
-    </div>
-  </div>
-
   <script>
-    /* ── Bounce animation ── */
-    (function () {
-      const SPEED = 0.35;
-      function vel(ax, ay) {
-        const m = Math.sqrt(ax * ax + ay * ay);
-        return { vx: ax / m * SPEED, vy: ay / m * SPEED };
-      }
+    // Blocks-to-lines slider
+    const wipe = document.querySelector('.wipe');
+    wipe.querySelector('input').addEventListener('input', e => wipe.style.setProperty('--at', e.target.value + '%'));
 
-      function jiggle(c) {
-        const angle = (Math.random() - 0.5) * Math.PI * 0.6; // ±54°
-        const cos = Math.cos(angle), sin = Math.sin(angle);
-        const nvx = c.vx * cos - c.vy * sin;
-        const nvy = c.vx * sin + c.vy * cos;
-        c.vx = nvx; c.vy = nvy; // already at SPEED since we just rotate
-      }
+    // Size and place the drawing so its corners land on the page's isometric grid (28 x 97/6 px steps).
+    // It is 28 columns wide with an empty column each side. If no grid size fits well, it simply fills the space.
+    const page = document.querySelector('.one-grid');
+    const snap = () => {
+      wipe.style.width = wipe.style.transform = '';
+      const tile = wipe.parentElement;
+      const stacked = getComputedStyle(tile).gridTemplateColumns.split(' ').length === 1;
+      const room = (stacked ? tile.clientWidth - 8 : wipe.offsetWidth) / (stacked ? 26 : 28);
+      const step = [28, 14].find(s => s <= room && s >= room * .8);
+      wipe.style.width = 28 * (step || Math.min(room - (stacked ? 1 : 0), 28)) + 'px';
+      if (!step && room < 28) return;
+      const box = wipe.getBoundingClientRect(), top = page.getBoundingClientRect();
+      const x = box.left - top.left - (page.clientWidth - 56) / 2, y = box.top - top.top;
+      const col = Math.round(x / 28), row = 97 / 6;
+      let r = Math.round(y / row);
+      if ((col + r) % 2) r += y / row > r ? 1 : -1;
+      wipe.style.transform = `translate(${col * 28 - x}px, ${r * row - y}px)`;
+    };
+    new ResizeObserver(snap).observe(page);
 
-      // Schedule random jiggles for each circle independently
-      function scheduleJiggle(c) {
-        const delay = 3000 + Math.random() * 4000; // 3–7s
-        setTimeout(() => { jiggle(c); scheduleJiggle(c); }, delay);
-      }
-
-      let R = 40;
-      const circles = [
-        { x: 80, y: 60,  ...vel( 1,  0.8) },
-        { x: 80, y: 160, ...vel(-1,  1.1) },
-        { x: 80, y: 260, ...vel( 1, -0.9) },
-      ];
-
-      circles.forEach(c => scheduleJiggle(c));
-
-      function clamp(circles, W, H) {
-        circles.forEach(c => {
-          if (c.x < R) c.x = R;
-          if (c.x > W - R) c.x = W - R;
-          if (c.y < R) c.y = R;
-          if (c.y > H - R) c.y = H - R;
-        });
-      }
-
-      function step() {
-        const container = document.querySelector('.bounce-arena');
-        const items     = document.querySelectorAll('.showcase-item');
-        R = Math.round(document.querySelector('.showcase-circle').offsetWidth / 2);
-        const W = container.offsetWidth;
-        const H = container.offsetHeight;
-
-        circles.forEach(c => {
-          c.x += c.vx;
-          c.y += c.vy;
-          if (c.x - R < 0)  { c.x = R;     c.vx =  Math.abs(c.vx); }
-          if (c.x + R > W)  { c.x = W - R; c.vx = -Math.abs(c.vx); }
-          if (c.y - R < 0)  { c.y = R;     c.vy =  Math.abs(c.vy); }
-          if (c.y + R > H)  { c.y = H - R; c.vy = -Math.abs(c.vy); }
-        });
-
-        for (let i = 0; i < circles.length; i++) {
-          for (let j = i + 1; j < circles.length; j++) {
-            const a = circles[i], b = circles[j];
-            const dx = b.x - a.x, dy = b.y - a.y;
-            const dist = Math.sqrt(dx * dx + dy * dy);
-            if (dist < R * 2 && dist > 0) {
-              const nx = dx / dist, ny = dy / dist;
-              const overlap = R * 2 - dist;
-              a.x -= nx * overlap / 2;
-              a.y -= ny * overlap / 2;
-              b.x += nx * overlap / 2;
-              b.y += ny * overlap / 2;
-              const p = (a.vx - b.vx) * nx + (a.vy - b.vy) * ny;
-              if (p > 0) {
-                a.vx -= p * nx; a.vy -= p * ny;
-                b.vx += p * nx; b.vy += p * ny;
-                [a, b].forEach(c => {
-                  const s = Math.sqrt(c.vx * c.vx + c.vy * c.vy);
-                  c.vx = c.vx / s * SPEED;
-                  c.vy = c.vy / s * SPEED;
-                });
-              }
-            }
-          }
+    // App recordings show their finished drawing, then play while on screen
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const watcher = new IntersectionObserver(entries => {
+        for (const { target: v, isIntersecting } of entries) {
+          if (isIntersecting) v.play().catch(() => {});
+          else v.pause();
         }
-
-        circles.forEach((c, i) => {
-          items[i].style.left = (c.x - R) + 'px';
-          items[i].style.top  = (c.y - R) + 'px';
-        });
-
-        requestAnimationFrame(step);
-      }
-
-      /* Reposition circles on resize/orientation change */
-      window.addEventListener('resize', () => {
-        const container = document.querySelector('.bounce-arena');
-        const W = container.offsetWidth;
-        const H = container.offsetHeight;
-        clamp(circles, W, H);
-      });
-
-      requestAnimationFrame(step);
-    })();
-  </script>
-
-  <script>
-    /* ── Sequential video playback ── */
-    (function () {
-      const videos = Array.from(document.querySelectorAll('.hero-video'));
-      let current = 0;
-
-      function playNext() {
-        videos[current].pause();
-        videos[current].currentTime = 0;
-        current = (current + 1) % videos.length;
-        videos[current].play();
-      }
-
-      videos.forEach(v => v.addEventListener('ended', playNext));
-
-      // Start the first one
-      videos[0].play();
-    })();
-  </script>
-
-  <script>
-    function openModal(e) {
-      if (e) e.preventDefault();
-      document.getElementById('comingSoonModal').classList.add('active');
+      }, { threshold: .35 });
+      document.querySelectorAll('.film video').forEach(v => watcher.observe(v));
     }
-    function closeModal() {
-      document.getElementById('comingSoonModal').classList.remove('active');
-    }
-    document.getElementById('comingSoonModal').addEventListener('click', function (e) {
-      if (e.target === this) closeModal();
-    });
   </script>
-
 </body>
+
 </html>
